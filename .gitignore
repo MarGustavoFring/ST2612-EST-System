@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# ST2612 EST prep — what stays OUT of the repo
+#
+# Goal: the repo must be small enough to clone instantly in Claude web, while
+# still containing everything needed to answer a paper. Rule of thumb —
+# if it is a VM, an archive, or a lecture deck already extracted into kb/, exclude it.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Virtual machines (~46 GB) ────────────────────────────────────────────────
+# Never commit these. They are enormous, they are re-issued for each exam, and
+# nothing in the answering pipeline reads them directly.
+ExamVM/
+ExamVM-PRISTINE/
+SMW2627S1EST/
+*.vmx
+*.vmdk
+*.nvram
+*.vmsd
+*.vmxf
+*.vmem
+*.vmss
+*.scoreboard
+*.lck/
+*.lck
+vmware*.log
+mksSandbox*.log
+*.orig-backup
+
+# ── Archives (~8 GB) ─────────────────────────────────────────────────────────
+*.zip
+*.7z
+*.rar
+*.iso
+
+# ── Lecture decks (~400 MB) ──────────────────────────────────────────────────
+# Fully extracted into kb/01–kb/15 already, and kb/17 indexes NO images from them
+# (every indexed screenshot comes from a practical or tutorial .docx).
+# The practical .docx and suggested_answers .pptx ARE committed — the screenshot
+# workflow and the lecturer's model answers depend on them.
+_source/smw_lect*.pptx
+
+# ── Caches and scratch ───────────────────────────────────────────────────────
+caches/
+GuestAppsCache/
+*.appicon
+*.appinfo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Transient run artifacts ──────────────────────────────────────────────────
+# Regenerated on demand; committing them creates stale-evidence hazards.
+exam/evidence/evidence-log.md
+*.tmp
+~$*

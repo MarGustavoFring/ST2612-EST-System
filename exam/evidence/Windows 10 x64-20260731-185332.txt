@@ -1,0 +1,412 @@
+﻿SMW / ST2612 ENUMERATION REPORT
+Generated : 2026-07-31 03:53:13
+Host      : DESKTOP-A6FC7NP
+RunAs     : DESKTOP-A6FC7NP\admin  (Elevated=False)
+PSVersion : 5.0.10240.16384
+
+*** WARNING: NOT ELEVATED. netsh ipsec, computer-scope gpresult, SACLs and
+*** some registry reads will return nothing. Re-run as Administrator.
+DomainRole: 0 = Standalone Workstation
+Domain    : WORKGROUP  (PartOfDomain=False)
+
+==============================================================================
+=== IDENTITY / OS
+==============================================================================
+[ERROR] The term 'Get-TimeZone' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+==============================================================================
+=== WHOAMI /ALL
+==============================================================================
+
+USER INFORMATION
+----------------
+
+User Name             SID                                         
+===================== ============================================
+desktop-a6fc7np\admin S-1-5-21-4200824037-223962120-302892357-1001
+
+
+GROUP INFORMATION
+-----------------
+
+Group Name                                                    Type             SID          Attributes                                        
+============================================================= ================ ============ ==================================================
+Everyone                                                      Well-known group S-1-1-0      Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\Local account and member of Administrators group Well-known group S-1-5-114    Group used for deny only                          
+BUILTIN\Administrators                                        Alias            S-1-5-32-544 Group used for deny only                          
+BUILTIN\Users                                                 Alias            S-1-5-32-545 Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\INTERACTIVE                                      Well-known group S-1-5-4      Mandatory group, Enabled by default, Enabled group
+CONSOLE LOGON                                                 Well-known group S-1-2-1      Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\Authenticated Users                              Well-known group S-1-5-11     Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\This Organization                                Well-known group S-1-5-15     Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\Local account                                    Well-known group S-1-5-113    Mandatory group, Enabled by default, Enabled group
+NT AUTHORITY\NTLM Authentication                              Well-known group S-1-5-64-10  Mandatory group, Enabled by default, Enabled group
+Mandatory Label\Medium Mandatory Level                        Label            S-1-16-8192                                                    
+
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                Description                          State   
+============================= ==================================== ========
+SeShutdownPrivilege           Shut down the system                 Disabled
+SeChangeNotifyPrivilege       Bypass traverse checking             Enabled 
+SeUndockPrivilege             Remove computer from docking station Disabled
+SeIncreaseWorkingSetPrivilege Increase a process working set       Disabled
+SeTimeZonePrivilege           Change the time zone                 Disabled
+
+==============================================================================
+=== INSTALLED ROLES AND FEATURES
+==============================================================================
+[ERROR] The requested operation requires elevation.
+
+
+==============================================================================
+=== NETWORK CONFIGURATION
+==============================================================================
+
+
+ComputerName                          : DESKTOP-A6FC7NP
+InterfaceAlias                        : Ethernet0
+InterfaceIndex                        : 3
+InterfaceDescription                  : Intel(R) 82574L Gigabit Network Connection
+NetCompartment.CompartmentId          : 1
+NetCompartment.CompartmentDescription : Default Compartment
+NetAdapter.LinkLayerAddress           : 00-0C-29-BF-99-2C
+NetAdapter.Status                     : Up
+NetProfile.Name                       : Network  3
+NetProfile.NetworkCategory            : Public
+NetProfile.IPv6Connectivity           : NoTraffic
+NetProfile.IPv4Connectivity           : Internet
+IPv6LinkLocalAddress                  : fe80::24ae:ffa5:d80e:8388%3
+IPv4Address                           : 192.168.189.130
+IPv6DefaultGateway                    : 
+IPv4DefaultGateway                    : 192.168.189.2
+NetIPv6Interface.NlMTU                : 1500
+NetIPv4Interface.NlMTU                : 1500
+NetIPv6Interface.DHCP                 : Enabled
+NetIPv4Interface.DHCP                 : Enabled
+DNSServer                             : 192.168.189.2
+
+
+
+ROUTES:
+
+DestinationPrefix NextHop       InterfaceAlias RouteMetric
+----------------- -------       -------------- -----------
+0.0.0.0/0         192.168.189.2 Ethernet0                0
+
+
+ADAPTERS:
+
+Name      InterfaceDescription                       Status MacAddress        LinkSpeed
+----      --------------------                       ------ ----------        ---------
+Ethernet0 Intel(R) 82574L Gigabit Network Connection Up     00-0C-29-BF-99-2C 1 Gbps   
+
+
+DNS CLIENT SERVERS:
+
+InterfaceAlias              ServerAddresses
+--------------              ---------------
+Ethernet0                   {192.168.189.2}
+Loopback Pseudo-Interface 1 {}             
+Local Area Connection* 3    {}             
+isatap.localdomain          {192.168.189.2}
+
+
+LISTENING TCP PORTS:
+
+LocalAddress    LocalPort Process 
+------------    --------- ------- 
+::                     80 System  
+::                    135 svchost 
+192.168.189.130       139 System  
+::                    445 System  
+::                  49408 wininit 
+0.0.0.0             49409 svchost 
+0.0.0.0             49410 svchost 
+0.0.0.0             49411 spoolsv 
+::                  49412 services
+0.0.0.0             49419 lsass   
+::                  49430 svchost
+
+==============================================================================
+=== LOCAL USERS / GROUPS
+==============================================================================
+(LocalAccounts module unavailable - using WMI/net fallback)
+LOCAL USERS:
+
+Name           Disabled Lockout PasswordRequired PasswordChangeable SID                                         
+----           -------- ------- ---------------- ------------------ ---                                         
+admin             False   False            False               True S-1-5-21-4200824037-223962120-302892357-1001
+Administrator      True   False             True               True S-1-5-21-4200824037-223962120-302892357-500 
+DefaultAccount     True   False            False               True S-1-5-21-4200824037-223962120-302892357-503 
+Guest              True   False            False              False S-1-5-21-4200824037-223962120-302892357-501 
+student           False   False             True               True S-1-5-21-4200824037-223962120-302892357-1003
+
+
+LOCAL GROUPS:
+
+Name                                Description                                                                                                                                                                                                   
+----                                -----------                                                                                                                                                                                                   
+Access Control Assistance Operators Members of this group can remotely query authorization attributes and permissions for resources on this computer.                                                                                             
+Administrators                      Administrators have complete and unrestricted access to the computer/domain                                                                                                                                   
+Backup Operators                    Backup Operators can override security restrictions for the sole purpose of backing up or restoring files                                                                                                     
+Cryptographic Operators             Members are authorized to perform cryptographic operations.                                                                                                                                                   
+Distributed COM Users               Members are allowed to launch, activate and use Distributed COM objects on this machine.                                                                                                                      
+Event Log Readers                   Members of this group can read event logs from local machine                                                                                                                                                  
+Guests                              Guests have the same access as members of the Users group by default, except for the Guest account which is further restricted                                                                                
+Hyper-V Administrators              Members of this group have complete and unrestricted access to all features of Hyper-V.                                                                                                                       
+IIS_IUSRS                           Built-in group used by Internet Information Services.                                                                                                                                                         
+Network Configuration Operators     Members in this group can have some administrative privileges to manage configuration of networking features                                                                                                  
+Performance Log Users               Members of this group may schedule logging of performance counters, enable trace providers, and collect event traces both locally and via remote access to this computer                                      
+Performance Monitor Users           Members of this group can access performance counter data locally and remotely                                                                                                                                
+Power Users                         Power Users are included for backwards compatibility and possess limited administrative powers                                                                                                                
+Remote Desktop Users                Members in this group are granted the right to logon remotely                                                                                                                                                 
+Remote Management Users             Members of this group can access WMI resources over management protocols (such as WS-Management via the Windows Remote Management service). This applies only to WMI namespaces that grant access to the user.
+Replicator                          Supports file replication in a domain                                                                                                                                                                         
+System Managed Accounts Group       Members of this group are managed by the system.                                                                                                                                                              
+Users                               Users are prevented from making accidental or intentional system-wide changes and can run most applications                                                                                                   
+
+
+MEMBERS OF PRIVILEGED LOCAL GROUPS:
+--- Administrators ---
+Alias name     Administrators
+Comment        Administrators have complete and unrestricted access to the computer/domain
+
+Members
+
+-------------------------------------------------------------------------------
+admin
+Administrator
+The command completed successfully.
+
+--- Remote Desktop Users ---
+Alias name     Remote Desktop Users
+Comment        Members in this group are granted the right to logon remotely
+
+Members
+
+-------------------------------------------------------------------------------
+The command completed successfully.
+
+--- Backup Operators ---
+Alias name     Backup Operators
+Comment        Backup Operators can override security restrictions for the sole purpose of backing up or restoring files
+
+Members
+
+-------------------------------------------------------------------------------
+The command completed successfully.
+
+--- Power Users ---
+Alias name     Power Users
+Comment        Power Users are included for backwards compatibility and possess limited administrative powers
+
+Members
+
+-------------------------------------------------------------------------------
+The command completed successfully.
+
+==============================================================================
+=== SHARES AND SHARE PERMISSIONS
+==============================================================================
+
+Name   Path       Description   ShareState
+----   ----       -----------   ----------
+ADMIN$ C:\Windows Remote Admin      Online
+C$     C:\        Default share     Online
+IPC$              Remote IPC        Online
+Shared C:\Shared                    Online
+
+
+--- ADMIN$  (C:\Windows) ---
+
+AccountName              AccessRight AccessControlType
+-----------              ----------- -----------------
+BUILTIN\Administrators          Full             Allow
+BUILTIN\Backup Operators        Full             Allow
+NT AUTHORITY\INTERACTIVE        Full             Allow
+
+
+NTFS ACL:
+
+IdentityReference                                                 FileSystemRights AccessControlType IsInherited
+-----------------                                                 ---------------- ----------------- -----------
+CREATOR OWNER                                                            268435456             Allow       False
+NT AUTHORITY\SYSTEM                                                      268435456             Allow       False
+NT AUTHORITY\SYSTEM                                            Modify, Synchronize             Allow       False
+BUILTIN\Administrators                                                   268435456             Allow       False
+BUILTIN\Administrators                                         Modify, Synchronize             Allow       False
+BUILTIN\Users                                                          -1610612736             Allow       False
+BUILTIN\Users                                          ReadAndExecute, Synchronize             Allow       False
+NT SERVICE\TrustedInstaller                                              268435456             Allow       False
+NT SERVICE\TrustedInstaller                                            FullControl             Allow       False
+APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES ReadAndExecute, Synchronize             Allow       False
+APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES                 -1610612736             Allow       False
+
+
+--- C$  (C:\) ---
+
+AccountName              AccessRight AccessControlType
+-----------              ----------- -----------------
+BUILTIN\Administrators          Full             Allow
+BUILTIN\Backup Operators        Full             Allow
+NT AUTHORITY\INTERACTIVE        Full             Allow
+
+
+NTFS ACL:
+
+IdentityReference                           FileSystemRights AccessControlType IsInherited
+-----------------                           ---------------- ----------------- -----------
+NT AUTHORITY\Authenticated Users                  AppendData             Allow       False
+NT AUTHORITY\Authenticated Users                  -536805376             Allow       False
+NT AUTHORITY\SYSTEM                              FullControl             Allow       False
+BUILTIN\Administrators                           FullControl             Allow       False
+BUILTIN\Users                    ReadAndExecute, Synchronize             Allow       False
+
+
+--- IPC$  () ---
+
+AccountName              AccessRight AccessControlType
+-----------              ----------- -----------------
+BUILTIN\Administrators          Full             Allow
+BUILTIN\Backup Operators        Full             Allow
+NT AUTHORITY\INTERACTIVE        Full             Allow
+
+
+--- Shared  (C:\Shared) ---
+
+AccountName AccessRight AccessControlType
+----------- ----------- -----------------
+Everyone         Change             Allow
+
+
+NTFS ACL:
+
+IdentityReference                           FileSystemRights AccessControlType IsInherited
+-----------------                           ---------------- ----------------- -----------
+BUILTIN\Administrators                           FullControl             Allow        True
+NT AUTHORITY\SYSTEM                              FullControl             Allow        True
+BUILTIN\Users                    ReadAndExecute, Synchronize             Allow        True
+NT AUTHORITY\Authenticated Users         Modify, Synchronize             Allow        True
+NT AUTHORITY\Authenticated Users                  -536805376             Allow        True
+
+==============================================================================
+=== FIREWALL
+==============================================================================
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction LogFileName                                          
+----    ------- -------------------- --------------------- -----------                                          
+Domain    False        NotConfigured         NotConfigured %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+Private   False        NotConfigured         NotConfigured %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+Public    False        NotConfigured         NotConfigured %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+
+
+ENABLED INBOUND RULES:
+Get-NetFirewallPortFilter : Access is denied. 
+At C:\Windows\Temp\Collect-SMW.ps1:172 char:5
++     Get-NetFirewallPortFilter | ForEach-Object { $pf[$_.InstanceID] = ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (MSFT_NetProtocolPortFilter:ro    ot/standardci...tocolPortFilter) [Get-NetFirewallPortFilter], CimException
+    + FullyQualifiedErrorId : Windows System Error 5,Get-NetFirewallPortFilter
+ 
+
+DisplayName                                                                                                                                                                                      Profile Action Proto LocalPort
+-----------                                                                                                                                                                                      ------- ------ ----- ---------
+@{Microsoft.AAD.BrokerPlugin_1000.10240.16384.0_neutral_neutral_cw5n1h2txyewy?ms-resource://Microsoft.AAD.BrokerPlugin/resources/PackageDisplayName}                                     Domain, Private  Allow                
+@{Microsoft.BingFinance_4.3.193.0_x86__8wekyb3d8bbwe?ms-resource://Microsoft.BingFinance/Resources/ApplicationTitleWithBranding}                                                         Domain, Private  Allow                
+@{Microsoft.BingNews_4.3.193.0_x86__8wekyb3d8bbwe?ms-resource://Microsoft.BingNews/Resources/ApplicationTitleWithBranding}                                                               Domain, Private  Allow                
+@{Microsoft.BingSports_4.3.193.0_x86__8wekyb3d8bbwe?ms-resource://Microsoft.BingSports/Resources/ApplicationTitleWithBranding}                                                           Domain, Private  Allow                
+@{Microsoft.BingWeather_4.3.193.0_x86__8wekyb3d8bbwe?ms-resource://Microsoft.BingWeather/Resources/ApplicationTitle}                                                                     Domain, Private  Allow                
+@{Microsoft.MicrosoftEdge_20.10240.16384.0_neutral__8wekyb3d8bbwe?ms-resource://Microsoft.MicrosoftEdge/Resources/AppName}                                                               Domain, Private  Allow                
+@{Microsoft.Windows.CloudExperienceHost_10.0.10240.16384_neutral_neutral_cw5n1h2txyewy?ms-resource://Microsoft.Windows.CloudExperienceHost/resources/appDescription}                     Domain, Private  Allow                
+@{Microsoft.Windows.CloudExperienceHost_10.0.10240.16384_neutral_neutral_cw5n1h2txyewy?ms-resource://Microsoft.Windows.CloudExperienceHost/resources/appDescription}                     Domain, Private  Allow                
+@{Microsoft.Windows.Cortana_1.4.8.152_neutral_neutral_cw5n1h2txyewy?ms-resource://Microsoft.Windows.Cortana/resources/DisplayName}                                               Domain, Private, Public  Allow                
+@{Microsoft.Windows.Photos_16.1118.10000.2000_x64__8wekyb3d8bbwe?ms-resource://Microsoft.Windows.Photos/Resources/AppStoreName}                                                  Domain, Private, Public  Allow                
+@{microsoft.windowscommunicationsapps_17.6568.46361.1000_x64__8wekyb3d8bbwe?ms-resource://microsoft.windowscommunicationsapps/hxcommintl/AppManifest_OutlookDesktop_DisplayName} Domain, Private, Public  Allow                
+@{Microsoft.WindowsStore_2015.7.1.0_x64__8wekyb3d8bbwe?ms-resource://Microsoft.WindowsStore/Resources/StoreTitle}                                                                Domain, Private, Public  Allow                
+@{Windows.ContactSupport_10.0.10240.16384_neutral_neutral_cw5n1h2txyewy?ms-resource://Windows.ContactSupport/Resources/appDisplayName}                                           Domain, Private, Public  Allow                
+AllJoyn Router (TCP-In)                                                                                                                                                                  Domain, Private  Allow                
+AllJoyn Router (UDP-In)                                                                                                                                                                  Domain, Private  Allow                
+Cast to Device functionality (qWave-TCP-In)                                                                                                                                              Private, Public  Allow                
+Cast to Device functionality (qWave-UDP-In)                                                                                                                                              Private, Public  Allow                
+Cast to Device SSDP Discovery (UDP-In)                                                                                                                                                            Public  Allow                
+Cast to Device streaming server (HTTP-Streaming-In)                                                                                                                                               Domain  Allow                
+Cast to Device streaming server (HTTP-Streaming-In)                                                                                                                                               Public  Allow                
+Cast to Device streaming server (HTTP-Streaming-In)                                                                                                                                              Private  Allow                
+Cast to Device streaming server (RTCP-Streaming-In)                                                                                                                                               Public  Allow                
+Cast to Device streaming server (RTCP-Streaming-In)                                                                                                                                              Private  Allow                
+Cast to Device streaming server (RTCP-Streaming-In)                                                                                                                                               Domain  Allow                
+Cast to Device streaming server (RTSP-Streaming-In)                                                                                                                                               Domain  Allow                
+Cast to Device streaming server (RTSP-Streaming-In)                                                                                                                                              Private  Allow                
+Cast to Device streaming server (RTSP-Streaming-In)                                                                                                                                               Public  Allow                
+Cast to Device UPnP Events (TCP-In)                                                                                                                                                               Public  Allow                
+Core Networking - Destination Unreachable (ICMPv6-In)                                                                                                                                                Any  Allow                
+Core Networking - Destination Unreachable Fragmentation Needed (ICMPv4-In)                                                                                                                           Any  Allow                
+Core Networking - Dynamic Host Configuration Protocol (DHCP-In)                                                                                                                                      Any  Allow                
+Core Networking - Dynamic Host Configuration Protocol for IPv6(DHCPV6-In)                                                                                                                            Any  Allow                
+Core Networking - Internet Group Management Protocol (IGMP-In)                                                                                                                                       Any  Allow                
+Core Networking - IPHTTPS (TCP-In)                                                                                                                                                                   Any  Allow                
+Core Networking - IPv6 (IPv6-In)                                                                                                                                                                     Any  Allow                
+Core Networking - Multicast Listener Done (ICMPv6-In)                                                                                                                                                Any  Allow                
+Core Networking - Multicast Listener Query (ICMPv6-In)                                                                                                                                               Any  Allow                
+Core Networking - Multicast Listener Report (ICMPv6-In)                                                                                                                                              Any  Allow                
+Core Networking - Multicast Listener Report v2 (ICMPv6-In)                                                                                                                                           Any  Allow                
+Core Networking - Neighbor Discovery Advertisement (ICMPv6-In)                                                                                                                                       Any  Allow                
+Core Networking - Neighbor Discovery Solicitation (ICMPv6-In)                                                                                                                                        Any  Allow                
+Core Networking - Packet Too Big (ICMPv6-In)                                                                                                                                                         Any  Allow                
+Core Networking - Parameter Problem (ICMPv6-In)                                                                                                                                                      Any  Allow                
+Core Networking - Router Advertisement (ICMPv6-In)                                                                                                                                                   Any  Allow                
+Core Networking - Router Solicitation (ICMPv6-In)                                                                                                                                                    Any  Allow                
+Core Networking - Teredo (UDP-In)                                                                                                                                                                    Any  Allow                
+Core Networking - Time Exceeded (ICMPv6-In)                                                                                                                                                          Any  Allow                
+Delivery Optimization (TCP-In)                                                                                                                                                                       Any  Allow                
+Delivery Optimization (UDP-In)                                                                                                                                                                       Any  Allow                
+DIAL protocol server (HTTP-In)                                                                                                                                                                   Private  Allow                
+DIAL protocol server (HTTP-In)                                                                                                                                                                    Domain  Allow                
+File and Printer Sharing (Echo Request - ICMPv4-In)                                                                                                                                              Private  Allow                
+File and Printer Sharing (Echo Request - ICMPv6-In)                                                                                                                                              Private  Allow                
+File and Printer Sharing (LLMNR-UDP-In)                                                                                                                                                          Private  Allow                
+File and Printer Sharing (NB-Datagram-In)                                                                                                                                                        Private  Allow                
+File and Printer Sharing (NB-Name-In)                                                                                                                                                            Private  Allow                
+File and Printer Sharing (NB-Session-In)                                                                                                                                                         Private  Allow                
+File and Printer Sharing (SMB-In)                                                                                                                                                        Private, Public  Allow                
+File and Printer Sharing (SMB-In)                                                                                                                                                                 Domain  Allow                
+File and Printer Sharing (Spooler Service - RPC)                                                                                                                                                 Private  Allow                
+File and Printer Sharing (Spooler Service - RPC-EPMAP)                                                                                                                                           Private  Allow                
+Get Office                                                                                                                                                                       Domain, Private, Public  Allow                
+Microsoft Solitaire Collection                                                                                                                                                           Domain, Private  Allow                
+Network Discovery (LLMNR-UDP-In)                                                                                                                                                                 Private  Allow                
+Network Discovery (NB-Datagram-In)                                                                                                                                                               Private  Allow                
+Network Discovery (NB-Name-In)                                                                                                                                                                   Private  Allow                
+Network Discovery (Pub-WSD-In)                                                                                                                                                                   Private  Allow                
+Network Discovery (SSDP-In)                                                                                                                                                                      Private  Allow                
+Network Discovery (UPnP-In)                                                                                                                                                                      Private  Allow                
+Network Discovery (WSD Events-In)                                                                                                                                                                Private  Allow                
+Network Discovery (WSD EventsSecure-In)                                                                                                                                                          Private  Allow                
+Network Discovery (WSD-In)                                                                                                                                                                       Private  Allow                
+Network Discovery (WSD-In)                                                                                                                                                                       Private  Allow                
+OneNote                                                                                                                                                                                  Domain, Private  Allow                
+Proximity sharing over TCP (TCP sharing-In)                                                                                                                                                          Any  Allow                
+Remote Assistance (DCOM-In)                                                                                                                                                                       Domain  Allow                
+Remote Assistance (PNRP-In)                                                                                                                                                                       Public  Allow                
+Remote Assistance (PNRP-In)                                                                                                                                                              Domain, Private  Allow                
+Remote Assistance (RA Server TCP-In)                                                                                                                                                              Domain  Allow                
+Remote Assistance (SSDP TCP-In)                                                                                                                                                          Domain, Private  Allow                
+Remote Assistance (SSDP UDP-In)                                                                                                                                                          Domain, Private  Allow                
+Remote Assistance (TCP-In)                                                                                                                                                               Domain, Private  Allow                
+Remote Assistance (TCP-In)                                                                                                                                                                        Public  Allow                
+WFD ASP Coordination Protocol (UDP-In)                                                                                                                                                               Any  Allow                
+Wi-Fi Direct Network Discovery (In)                                                                                                                                                               Public  Allow                
+Wi-Fi Direct Scan Service Use (In)                                                                                                                                                                Public  Allow                
+Wi-Fi Direct Spooler Use (In)                                                                                                                                                                     Public  Allow                
+Wireless Display (TCP-In)                                                                                                                                                                Private, Public  Allow                
+Xbox                                                                                                                                                                             Domain, Private, Public  Allow                
+
+
+TOTAL enabled inbound rules: 89
+
+==============================================================================
+=== END OF REPORT  (elapsed 16s)
+==============================================================================
