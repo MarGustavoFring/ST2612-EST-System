@@ -14,6 +14,16 @@ description: The ST2612 exam answering pipeline. Use AUTOMATICALLY whenever Etha
 Ethan pastes questions — photos of a paper, typed text, or a mix — with no instruction, or something
 like *"here are the questions"*. **That is the whole trigger. Start immediately.**
 
+**Questions usually arrive as photographs of the paper.** Read them from the images and transcribe.
+Transcribe **exactly**, including the mark allocations, the option lettering (a paper has been seen
+using `(e)–(h)` on one question), and any "Select ALL that apply" instruction. If a photo is unreadable
+in part, transcribe what you can, answer it, and say precisely which words you could not read — never
+silently guess at question text.
+
+**Mid-turn messages.** Ethan often sends instructions while you are working; they surface alongside a
+tool result. Absorb them and keep going in the same turn. A new instruction does **not** mean stop and
+re-plan, unless it explicitly says so.
+
 **Do NOT:**
 - ask what he wants, or which question to start with
 - summarise the paper back to him
@@ -75,7 +85,23 @@ drafting, deliver part *n* anyway and let the pipeline catch up.
 **"What exactly was configured in the practical?"** → the extracted text will not have it. Grep
 `kb/17-lab-screenshot-index.md`, run `tools/Extract-LabImages.ps1`, and **Read the .png**.
 
-**Anything about the VM** → answer from collected evidence in `exam/evidence/`, never from memory.
+**Anything about the VM** → answer from `exam/evidence/` first; that report already covers most of it.
+Only boot the VM (`vmrun -T ws start '<vmx>' nogui`) for a live fact genuinely absent from the
+collection, an `Invoke-SmwEvidence` task, or to confirm a fault before reporting it. Booting costs
+~6 minutes — see the decision table in `HANDOVER.md` §4. **Read-only unless Ethan asks otherwise.**
+
+## 3b. When you are NOT sure
+
+Ambiguity is normal under exam conditions. Resolve it in this order, and **never stall**:
+1. **Two readings of the question?** Answer the one that fits the mark allocation, and add one short
+   sentence covering the other. A 10-mark part rarely has a one-line answer.
+2. **Two plausible marking schemes?** Write the answer so it scores under **both** — lead with the
+   recommended reading, then a hedging clause. Carry the hedge into **every** sub-part it affects; a
+   hedge in (b) that is dropped in (c) has already cost a mark in review.
+3. **KB silent on it?** Say so explicitly, answer from general Windows Server knowledge, and mark it
+   **[INFER]**. Never present an inference in the same register as a sourced fact.
+4. **Genuinely blocked?** Deliver everything else first, then ask one specific question. Never hold up
+   the whole paper on one uncertainty.
 
 ## 4. Files to write as you go
 
@@ -106,8 +132,10 @@ drafting, deliver part *n* anyway and let the pipeline catch up.
 **Run this only after every answer has been delivered and Ethan says he has written them down**, or he
 asks for it. It is a bonus pass for leftover time.
 
-Spawn an independent marking agent per question, and prompt it as a **harsh external examiner who did
-not write these answers**:
+**Use the `smw-examiner` agent — one per question, max 3–5 concurrent.** It already carries the full
+brief below; you only need to name the question, the paper file and the `ANSWERS.md` sections.
+
+Its brief, for reference (or to paste inline if the agent is unavailable in this session):
 
 - Mark against the marks available. Award nothing for padding, restated question text, or a correct
   fact that does not answer what was asked.
@@ -128,3 +156,20 @@ not write these answers**:
 
 The paper is **2h30m**. If Ethan gives a time remaining, budget backwards from it and say plainly when
 an answer is being kept short for time. Never silently degrade quality — flag the trade-off.
+
+**Writing time is the real constraint, not thinking time.** At 20–25 words/minute, 60 marks of
+Section B at 38 w/mark is ~100 minutes of handwriting. That is why the word budget is enforced: going
+over does not produce a better answer, it produces an unfinished paper.
+
+## 7. Agent reliability
+
+Two of five agents failed in one session (an API stall and a watchdog timeout), and background agents
+die if the laptop sleeps. So:
+- **Cap the work in every agent prompt** — "read only what you need; aim for under 12 tool calls".
+  Uncapped agents stalled at 25–38 calls; capped ones finished in 8–10.
+- **Run critical-path agents synchronously.** Use background only for work you can deliver without.
+- **On failure: relaunch ONCE, synchronously, with a tighter prompt. If it fails again, do the check
+  inline yourself.** Never deliver an unaudited Section B answer, and never let a dead agent stall the
+  paper.
+- ⚠ **Agents defined mid-session are unavailable until restart.** Fallback: `general-purpose` with the
+  agent's checklist pasted into the prompt — this is how two questions were marked when it happened.

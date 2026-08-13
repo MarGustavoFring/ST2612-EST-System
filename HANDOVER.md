@@ -12,6 +12,20 @@
 > — without writing a single word that does not earn one?
 
 ---
+## 0a. FIRST COMMAND OF ANY SESSION — verify the harness
+```bash
+powershell -ExecutionPolicy Bypass -File tools/Test-Harness.ps1
+```
+~5 seconds. Checks core files, CLAUDE.md length, dangling references, the three known errata, the
+lecturer-conflict flags, the answer word budget, the screenshot index, and whether the GitHub copy is
+stale. **Mandatory after cloning from GitHub. Any `[FAIL]` = fix before trusting the harness.**
+
+**GitHub fallback:** `https://github.com/Sohwhat6420/ST2612-EST-System` (private). If the desktop is
+unavailable, Claude web clones this and works from `CLAUDE.md`. **Commit and push after any
+substantive change** — a stale repo is a broken fallback. VMs, archives and lecture decks are
+gitignored (the decks are already extracted into `kb/`).
+
+---
 ## 0. THE ANSWER PIPELINE — follow this, do not improvise
 
 1. **Transcribe the paper** to `exam/<mock-or-est>/paper.md` first. Cheap, and it makes every later
@@ -66,8 +80,9 @@ Ethan is sitting the **ST2612 Secure Microsoft Windows End Semester Test** — o
 | Running log + all findings | `exam/session-notes.md` |
 | Harness bugs found & fixed | `exam/harness-validation.md` |
 
-**Agents** (`.claude/agents/`): `smw-answer-audit` (adversarial checker — use on every Section B
-answer) and `smw-theory` (sourced theory lookups).
+**Agents** (`.claude/agents/`): `smw-answer-audit` (adversarial checker — every Section B answer,
+before delivery) · `smw-theory` (sourced lookups) · `smw-examiner` (**Phase 2 only** — marks a
+*delivered* answer, returns surgical amendments). All three carry a tool-call budget; keep it.
 ⚠ **Agent definitions load at session start.** A newly written agent is unavailable until Claude Code
 restarts. **Restart before the exam**, then verify both agents are listed.
 
@@ -185,7 +200,17 @@ Cannot be triggered manually — it is automatic with a **1-hour TTL**. The prac
     (c). A drafted mock answer listed SSTP as working in (b) and explained why it fails in (c).
 14. ⭐ **Length is a correctness property, not a style preference.** Answers are hand-copied. A 12-mark
     answer that runs two pages costs time that other questions need. Cut words, never mark-bearing
-    content — tables and short bullets beat prose.
+    content — tables and short bullets beat prose. **35–40 words per mark; count it.**
+15. ⭐ **`CLAUDE.md` must stay under ~200 lines.** Past that the model starts dropping rules, so every
+    addition weakens the rules already there. It hit 253 and was cut to 157 by moving detail into the
+    skill and agent files. `Test-Harness.ps1` fails the build if it grows back. **Add to `kb/` or a
+    skill, not to `CLAUDE.md`.**
+16. ⚠ **PowerShell scripts must be ASCII-only.** Windows PowerShell 5.1 reads `.ps1` as ANSI unless
+    there is a BOM, so an em dash or curly quote written by the Write tool corrupts the parse with a
+    misleading "Unexpected token" error. `Test-Harness.ps1` was broken this way on first run.
+17. ⚠ **Agents fail more often than expected** — 2 of 5 in one session (API stall, watchdog timeout),
+    and background agents die if the laptop sleeps. Cap tool calls in every agent prompt, prefer
+    synchronous for the critical path, and relaunch once before falling back to an inline check.
 
 ---
 ## 7. Track record

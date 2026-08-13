@@ -32,6 +32,19 @@ amendments). Full protocol: `.claude/skills/est-answer/SKILL.md`.
 
 > ## 🚦 NEW SESSION? **READ `HANDOVER.md` NOW** — it does not auto-load.
 > Current state, exam-VM facts and credentials, open issues, hard-won lessons.
+>
+> **Then verify the harness in one command** (mandatory after cloning from GitHub, optional otherwise):
+> ```bash
+> powershell -ExecutionPolicy Bypass -File tools/Test-Harness.ps1
+> ```
+> Checks core files, CLAUDE.md length, dangling references, that the three known errata have not
+> returned, that the lecturer conflicts are flagged, the answer word budget, the screenshot index, and
+> whether the GitHub copy is stale. **Any `[FAIL]` = do not trust the harness until it is fixed.**
+
+## Keeping the GitHub fallback alive
+This repo is the fallback if the desktop is unavailable — Claude web clones it and works from `CLAUDE.md`.
+**A stale repo is a broken fallback.** After any substantive change (answers, `kb/`, agents, skills),
+`git add -A && git commit && git push`. Never commit a VM, an archive, or a lecture deck — see `.gitignore`.
 
 ## Known exam parameters
 | | |
@@ -114,6 +127,7 @@ generic "don't call the Agent tool unless requested" instruction. Not using them
 | **`est-answer`** skill | The whole answering pipeline — fires on pasted questions |
 | **`smw-answer-audit`** | ⭐ **Every Section B answer, before delivery.** Non-negotiable: one pass caught a fabricated command headed for the script |
 | **`smw-theory`** | Theory lookups — never grep `kb/` on the main thread |
+| **`smw-examiner`** | **Phase 2 only** — marks a *delivered* answer and returns surgical amendments |
 | **`smw-vm-enum`** skill | Anything touching the VM |
 
 **Reliability rules — learned the hard way (2 of 5 agents failed in one session):**
