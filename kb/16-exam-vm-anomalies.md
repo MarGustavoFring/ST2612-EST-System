@@ -3,6 +3,13 @@ Verified live against `ExamVM-PRISTINE` on 2026-08-05. **Nothing here has been a
 
 > **Do NOT "fix" anything unless a question asks you to.** The VM's configuration is likely what is
 > being graded. These are prepared answers, not a to-do list.
+>
+> ## ⚠ AND DO NOT ASSUME THIS IS THE VM YOU WILL BE GIVEN
+> Everything below describes **the VM distributed before the mock**. The real EST may issue a
+> different or re-configured image. **Treat this file as a map of where to look and what the lecturer
+> considers a fault — never as a list of facts to state about a VM you have not enumerated.**
+> Re-run `Invoke-SmwCollect` on the day and answer from that report. If a finding here is not
+> reproduced in the fresh collection, **it is not true of the exam VM.**
 
 ---
 ## ⚠ CORRECTION — the "DNS is set to ::1" finding was WRONG

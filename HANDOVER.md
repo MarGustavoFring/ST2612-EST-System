@@ -12,13 +12,17 @@
 > — without writing a single word that does not earn one?
 
 ---
-## 0a. FIRST COMMAND OF ANY SESSION — verify the harness
+## 0a. Verify the harness — when NOT mid-paper
+> ⚠ **If Ethan has just pasted questions, SKIP this and start answering** (`CLAUDE.md` FIRST ACTION).
+> Run it when idle, or after cloning from GitHub.
 ```bash
 powershell -ExecutionPolicy Bypass -File tools/Test-Harness.ps1
 ```
-~5 seconds. Checks core files, CLAUDE.md length, dangling references, the three known errata, the
-lecturer-conflict flags, the answer word budget, the screenshot index, and whether the GitHub copy is
-stale. **Mandatory after cloning from GitHub. Any `[FAIL]` = fix before trusting the harness.**
+~10 seconds, 10 sections: core files · CLAUDE.md length · dangling references (incl. the skill and
+agents) · the three known errata · lecturer-conflict flags · answer word budget · screenshot index ·
+agent frontmatter validity · `SmwVM.psm1` exports · git/GitHub staleness.
+**Any `[FAIL]` = fix before trusting the harness. A crash is also a failure** — it means the checker
+itself is broken; fix or bypass it, do not proceed assuming the harness is fine.
 
 **GitHub fallback:** `https://github.com/Sohwhat6420/ST2612-EST-System` (private). If the desktop is
 unavailable, Claude web clones this and works from `CLAUDE.md`. **Commit and push after any
@@ -75,6 +79,7 @@ Ethan is sitting the **ST2612 Secure Microsoft Windows End Semester Test** — o
 | GUI click-paths (118 `[LAB]`, 46 `[STD]`) | `kb/13-gui-paths.md` |
 | Question-type → command map | `exam/enumeration-playbook.md` |
 | **Encrypted-VM `-vp` unlock procedure** (needed when the passkey arrives) | `tools/README.md` |
+| Driving Claude Code from a phone/another device | `exam/claude-code-remote-control.md` |
 | Pre-mock/pre-exam checklist | `exam/MOCK-CHECKLIST.md` |
 | **Worked mock paper + answers + marking** | `exam/mock-2026-08-12/` |
 | Running log + all findings | `exam/session-notes.md` |
@@ -202,9 +207,9 @@ Cannot be triggered manually — it is automatic with a **1-hour TTL**. The prac
     answer that runs two pages costs time that other questions need. Cut words, never mark-bearing
     content — tables and short bullets beat prose. **35–40 words per mark; count it.**
 15. ⭐ **`CLAUDE.md` must stay under ~200 lines.** Past that the model starts dropping rules, so every
-    addition weakens the rules already there. It hit 253 and was cut to 157 by moving detail into the
-    skill and agent files. `Test-Harness.ps1` fails the build if it grows back. **Add to `kb/` or a
-    skill, not to `CLAUDE.md`.**
+    addition weakens the rules already there. It hit 253 and was cut back by moving detail into the
+    skill and agent files. `Test-Harness.ps1` reports the live count and warns past 200. **Add to
+    `kb/` or a skill, not to `CLAUDE.md`.**
 16. ⚠ **PowerShell scripts must be ASCII-only.** Windows PowerShell 5.1 reads `.ps1` as ANSI unless
     there is a BOM, so an em dash or curly quote written by the Write tool corrupts the parse with a
     misleading "Unexpected token" error. `Test-Harness.ps1` was broken this way on first run.

@@ -24,16 +24,29 @@ skill and begin. He has a pen in his hand; every clarifying question costs marks
 everything in one block · read `kb/` end-to-end on the main thread · **stop the turn to ask whether to
 continue** (keep going to the end of the paper).
 
-**Shape:** transcribe → fan out drafting agents → deliver **Section B one sub-part at a time in paper
-order**, each as text *between* tool calls so he writes part *n* while part *n+1* drafts and audits →
-**MCQs last** → maintain **`ANSWERS.md`** (root) → offer **Phase 2** (strict marking + surgical
-amendments). Full protocol: `.claude/skills/est-answer/SKILL.md`.
+**Shape:** transcribe → fan out drafting agents → **audit each answer (`smw-answer-audit`) before it is
+delivered — never skip this** → deliver **Section B one sub-part at a time in paper order**, each as
+text *between* tool calls so he writes part *n* while part *n+1* drafts and audits → **MCQs last** →
+maintain **`ANSWERS.md`** (root) → offer **Phase 2** (strict marking + surgical amendments).
+Full protocol: `.claude/skills/est-answer/SKILL.md`.
+
+**⚠ FIRST ACTION — this overrides the two banners below.** If the first message is the paper:
+**start answering.** Do **not** run the harness check and do **not** read `HANDOVER.md` up front.
+Read `HANDOVER.md` only when a question actually needs the VM, a credential, or a lab screenshot —
+and even then, only the section you need.
+
+**⚠ NEW PAPER → RESET `ANSWERS.md` FIRST.** It ships holding the *previous* paper's answers under
+headings like `## Q1(a)(i)` that the new paper will reuse. **Before writing any answer: move the old
+file to `exam/<old-paper>/answers-final.md`, then create a fresh `ANSWERS.md` with a new
+`**Paper:** … **Last updated:** …` line.** Appending to it puts last week's answer under this week's
+question number.
 </auto_trigger>
 
 > ## 🚦 NEW SESSION? **READ `HANDOVER.md` NOW** — it does not auto-load.
 > Current state, exam-VM facts and credentials, open issues, hard-won lessons.
 >
-> **Then verify the harness in one command** (mandatory after cloning from GitHub, optional otherwise):
+> **Then verify the harness in one command** — **only when NOT mid-paper.** Run it after cloning from
+> GitHub or when idle; **skip it if Ethan has just pasted questions** (see FIRST ACTION above).
 > ```bash
 > powershell -ExecutionPolicy Bypass -File tools/Test-Harness.ps1
 > ```
@@ -133,11 +146,13 @@ generic "don't call the Agent tool unless requested" instruction. Not using them
 **Reliability rules — learned the hard way (2 of 5 agents failed in one session):**
 - **Cap the work in every agent prompt** ("read only what you need; aim for under 12 tool calls").
   Uncapped agents stalled at 25–38 calls; capped ones finished in 8–10.
-- **Max 3–5 concurrent.** More and the parent burns its context orchestrating.
+- **Concurrency: launch 3–5 agents in ONE message with `run_in_background: false`.** They run
+  *concurrently* and are awaited together — "synchronous" means *awaited*, not *one at a time*.
+  **Never use background agents on the critical path**; they die when the laptop sleeps (it happened).
+- **Granularity: one drafting agent per Section B *question*** (Q1, Q2, Q3 — not per sub-part), so the
+  count stays inside the 3–5 cap. Deliver its sub-parts one at a time as they are audited.
 - **On failure: relaunch ONCE, synchronously, with a tighter prompt. If it fails again, do the check
   inline.** Never leave a Section B answer unaudited because an agent died.
-- **Prefer synchronous agents for anything on the critical path** — background tasks die if the laptop
-  sleeps.
 - ⚠ **Agent definitions load at session start.** New `.claude/agents/*.md` files need a restart.
   **Create them the day before.** Mid-exam fallback: `general-purpose` with the checklist pasted inline.
 

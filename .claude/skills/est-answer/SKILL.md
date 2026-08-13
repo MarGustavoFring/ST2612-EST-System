@@ -32,6 +32,15 @@ re-plan, unless it explicitly says so.
 - deliver everything at the end in one block
 
 **The only acceptable first output is the first answer, or a single line saying work has started.**
+(The checklist in §4b is for *your* tracking — keep it in your working notes, do not paste it to him.)
+
+**⚠ RESET `ANSWERS.md` BEFORE THE FIRST ANSWER.** It arrives holding the *previous* paper's answers
+under headings (`## Q1(a)(i)`, `## Q2(a)` …) that this paper will reuse. Move the old file to
+`exam/<old-paper>/answers-final.md`, then create a fresh `ANSWERS.md` with a new
+`**Paper:** … **Last updated:** …` header. Appending puts last week's answer under this week's
+question number — and it looks correct while doing it.
+
+**Do not run `tools/Test-Harness.ps1` mid-paper.** It is for idle sessions and fresh clones.
 
 ## 1. Delivery order — this is fixed
 
@@ -74,6 +83,8 @@ drafting, deliver part *n* anyway and let the pipeline catch up.
 1. **Draft** from `kb/`, in order: `14` (lecturer's answers, authoritative) → `15` (revision list) →
    `16` (the exam VM) → `00-INDEX` → topic file → `labs/README.md`. Delegate the lookup to
    **`smw-theory`** rather than grepping on the main thread.
+   **One drafting agent per Section B *question*** (Q1, Q2, Q3 — not per sub-part), launched together
+   in one message with `run_in_background: false`: concurrent *and* awaited, and inside the 3–5 cap.
 2. **Audit** with **`smw-answer-audit`** before delivering. Non-negotiable — a single audit pass on the
    2026-08-12 mock caught a fabricated command that would otherwise have been written onto the script.
 3. **Apply the corrections**, then deliver.

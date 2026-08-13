@@ -1,0 +1,17 @@
+# Normalise line endings so the repo is identical on Windows desktop and Claude web.
+* text=auto eol=lf
+
+# PowerShell must stay CRLF on checkout for Windows PowerShell 5.1.
+# (It also requires ASCII-only content - see the note in tools/Test-Harness.ps1.)
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+
+# Binary - never diff or normalise.
+*.docx  binary
+*.pptx  binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+*.zip   binary

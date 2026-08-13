@@ -1,6 +1,19 @@
 # Q&A Bank — Tutorial Questions with Model Answers
 Every tutorial question and self-evaluation checklist item, answered. These are the closest available proxy for EST question style.
 
+> ## ⚠ THESE ANSWERS ARE REFERENCE MATERIAL — DO NOT COPY THEM ONTO THE PAPER AS-IS
+> They were written **before** the 35–40 words/mark budget existed. They average ~270 words per
+> sub-answer with almost no tables, and 26 of 27 exceed 120 words. Copied verbatim, they would not
+> fit in the time available — a 60-mark Section B in this style is roughly two hours of handwriting
+> inside a 150-minute paper.
+>
+> **Use them for the *content* — which points score. Then compress to the budget before delivering:**
+> convert prose to tables and short bullets, cut connectives and restated question text, and aim for
+> one substantive point per mark. `kb/15` §§1, 12, 18 and 22 are the house style to copy.
+>
+> The measured target and the reasoning are at the top of `CLAUDE.md`; `tools/Test-Harness.ps1`
+> checks `ANSWERS.md` against it.
+
 ---
 # Tutorial 1 — Windows Server Platforms, AD Design, Group Policy
 

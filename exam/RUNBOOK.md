@@ -18,7 +18,7 @@ The exam VM is **downloaded in advance but encrypted**; the passkey arrives **~1
 | Backup | `EST Prep\ExamVM\w2022ms.vmx` — untouched original, **password unknown, do not attach to it** |
 | **Extraction time** | **155 s** (~2.5 min) |
 | **VMware encryption** | **NONE** — the zip password was the only lock, no `-VmPassword` needed |
-| **Display name** | **`SMWEST`** |
+| **Display name** | **`SMWEST`** — ⚠ this is the **VMware display name only**. The **Windows hostname is `SWMEST`** (`SWM`, not `SMW`). **Never write `SMWEST` as the hostname in an answer.** |
 | **Guest OS** | `windows2019srvnext-64` = **Windows Server 2022** |
 | **Hardware** | **2 vCPU, 2048 MB RAM**, firmware **EFI**, NIC **NAT** |
 | **Windows credentials** | see the boot log below — **record them here → ______________** |

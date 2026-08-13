@@ -33,7 +33,8 @@ audit before any answer is delivered.
 | `exam/` | `RUNBOOK.md` (exam day) · `qa-bank.md` · `enumeration-playbook.md` · `session-notes.md` · past papers with marking. |
 | `labs/README.md` | Condensed practical walkthroughs with the exact lab values. |
 | `tools/` | `SmwVM.psm1` (vmrun harness) · `Extract-LabImages.ps1` (pull settings out of lab screenshots). |
-| `.claude/` | `est-answer` skill (the pipeline) · `smw-answer-audit` and `smw-theory` agents. |
+| `.claude/` | `est-answer` skill (the pipeline) · `smw-answer-audit` (pre-delivery checker), `smw-theory` (lookups) and `smw-examiner` (Phase 2 marking) agents. |
+| `tools/Test-Harness.ps1` | One-command integrity check. Run it first after cloning. |
 | `_source/` | Original practicals and the lecturer's suggested answers. Text is already extracted into `kb/`; the **images are not**. |
 
 ## Running from the web (no VM)
@@ -51,6 +52,8 @@ tutorial `.docx`, which **are** committed. See `.gitignore` for the reasoning.
 ## Track record
 
 - **25/25** on a graded AI-permitted quiz.
-- A full mock paper (2026-08-12) answered, audited and externally marked: **60/60** on Section B,
-  all 20 MCQs independently confirmed. The audit pass caught a fabricated command, an inverted
-  conclusion on a 15-mark question, and three errors inside the knowledge base itself.
+- A full mock paper (2026-08-12) answered, audited and externally marked: **60/60** on Section B
+  under the marking schemes the answers assume — **58/60** if Q3 is marked under the stricter
+  alternative scheme, which is why that answer is now hedged to score under both. All 20 MCQs
+  independently confirmed. The audit pass caught a fabricated command, an inverted conclusion on a
+  15-mark question, and three errors inside the knowledge base itself.

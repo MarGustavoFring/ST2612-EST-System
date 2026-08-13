@@ -82,6 +82,10 @@ restated question text, explanation of the obvious) and which prose to convert t
 Under ~30 w/mark, check for a missing mark-bearing point. A 12-mark answer needs roughly 6–8
 substantive points; a 2-mark answer needs a value and a justification, not an essay.
 
+**Count prose and code separately.** A "write the PowerShell commands" answer is legitimately
+code-dominant — if code is more than ~30% of the answer, **skip the budget judgement entirely** and say
+so, rather than reporting it as thin. `tools/Test-Harness.ps1` uses the same rule.
+
 **Never recommend cutting a mark-bearing item to hit the budget.** If the content genuinely requires
 the words, say so explicitly and leave it long.
 
