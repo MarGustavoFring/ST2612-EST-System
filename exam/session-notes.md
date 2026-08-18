@@ -163,3 +163,19 @@ exists in `kb/` and fill it if not.
 
 **Outcome:** all 20 MCQs confirmed correct by an independent re-derivation. Section B audited
 adversarially; 4 shipped defects caught and corrected. Full record in `exam/mock-2026-08-12/`.
+
+---
+## 2026-08-18 — Section A of the EST paper checked (20 MCQs)
+Ethan supplied his own letters and asked for a check. Two `smw-answer-audit` passes (Q1–10, Q11–20)
+returned **0 wrong letters**. Paper transcribed to `exam/est-2026-08-18/paper.md`; provenance and
+confidence in `exam/est-2026-08-18/answers.md`; letters in `ANSWERS.md`.
+Previous paper's `ANSWERS.md` archived to `exam/mock-2026-08-12/answers-final.md`.
+
+**Only medium-confidence answer: Q18** (`netsh ipsec static show all` vs `dynamic`) — ~70% for
+`static`, because the course teaches `static show gpoassignedpolicy` for GPO-assigned policy. The
+counter-case ([MS], not in kb): the `static` store defaults to *local*, so `dynamic` reads what is
+actually in force. **New unlogged ambiguity — worth resolving live** with an elevated
+`netsh ipsec static show all` vs `netsh ipsec dynamic show all` on a domain member with a GPO policy.
+
+**Three KB gaps found:** BPA "Exclude Result" absent from `kb/15` Topic 1 · default Advanced Sharing
+ACE (Everyone = Read) absent from `kb/13`/`kb/04` · Q18 ambiguity not in `kb/14`.
